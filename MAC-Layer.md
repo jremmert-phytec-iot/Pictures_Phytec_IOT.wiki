@@ -3,9 +3,21 @@
 ## Components
 ### Needed for minimal configuration:
 Basic implementation of the superframe structure.
-- contention free period (CFP) ()
-- contention access period (CAP)
+- contention free period (CFP)
+- Timestamping ?: To synchronize to superframe structure (intra frame)
 
+Data transfer to a coordinator
+1. Device waits for beacon
+2. Device synchronizes to superframe structure
+3. Devices sends data at appropriate time
+4. Opt: Ack
+
+Data transfer from a coordinator
+1. Coordinator indicates pending message in beacon (add address to pending address field)
+2. Device sends a Data request command to coordinator
+3. Coordinator sends data to device
+4. opt: Ack
+5. Coordinator removes pending message in beacon
 Implementation of mac commands to tell other devices timing parameters (superframe duration)
 
 ### Different frame types (Assigned based on Frame Control Field)
@@ -14,10 +26,12 @@ Implementation of mac commands to tell other devices timing parameters (superfra
 - Acknowledgment (Handled by the driver entity or directly in HW)
 - MAC command
 
-# How to handle MAC commands?
+### How to handle MAC commands?
 As upper layer are not interested in MAC commands, these received packets should not be passed to the upper layer. This is already implemented in the ng_nomac layer.
 
 ### Optional implementation
+- Peer-to-peer data transfers
+- contention access period (CAP) (opt)
 
 ## Building the IEEE802.15.4 Header
 - Where to build it? In the device Driver or MAC layer?
@@ -25,8 +39,9 @@ As upper layer are not interested in MAC commands, these received packets should
 
 ## Timer:
 - 32 Khz timer for waking the device up from sleep mode for beacon listening
-- use higher resolution timer for intra frame timing
-Timestamp:
+- Super frame synchronization (intra frame): Higher resolution timer
+
+
 
 ## Variables
 Where to store the state
