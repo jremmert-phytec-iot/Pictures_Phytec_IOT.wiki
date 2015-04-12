@@ -65,3 +65,7 @@ Do it like the linux kernel; implement CSMA and Ack in the device driver. There 
   * KW2XRF: Some necessary components in HW (CSMA_before_tx, slottet CSMA)
   * some other radios: Do everything manually
  2. Completely avoid the messaging issue!
+
+Variables: backoff_exponent, max_csma_backoffs, max_frame_retries, (opt) cca_mode:
+1. Attach to kw2xrf_t (ng_netdev)
+2. Implement set methods in the driver (linux kernel)
