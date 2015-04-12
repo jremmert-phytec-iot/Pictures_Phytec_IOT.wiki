@@ -32,6 +32,7 @@ As upper layer are not interested in MAC commands, these received packets should
 ### Optional implementation
 - Peer-to-peer data transfers
 - contention access period (CAP) (opt)
+- GTS
 
 ## Building the IEEE802.15.4 Header
 - Where to build it? In the device Driver or MAC layer?
@@ -41,7 +42,18 @@ As upper layer are not interested in MAC commands, these received packets should
 - 32 Khz timer for waking the device up from sleep mode for beacon listening
 - Super frame synchronization (intra frame): Higher resolution timer
 
-
-
 ## Variables
 Where to store the state
+
+## Header building facility
+Where and how to build the header? In driver or in 
+
+## Open topics
+### How to handle messages from the driver to the mac-layer
+1. Use other thread blocking mechanism than thread-message, as this mechanism is already used for upper layer
+2. Check the implementation status of the multiple endpoint messaging api
+3. Perform CSMA in driver and make set->option->trigger_tx blocking (Linux kernel)
+-> If CSMA fails, MAC layer has to be informed about that to skip ack.
+-> IF CSMA fails, packet is silently dropped
+
+## We have the same problem in wait for ACK
