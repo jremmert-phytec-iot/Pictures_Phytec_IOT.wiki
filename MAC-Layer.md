@@ -7,17 +7,17 @@ Basic implementation of the superframe structure.
 - Timestamping ?: To synchronize to superframe structure (intra frame)
 
 Data transfer to a coordinator
-1. Device waits for beacon
-2. Device synchronizes to superframe structure
-3. Devices sends data at appropriate time
-4. Opt: Ack
+ 1. Device waits for beacon
+ 2. Device synchronizes to superframe structure
+ 3. Devices sends data at appropriate time
+ 4. Opt: Ack
 
 Data transfer from a coordinator
-1. Coordinator indicates pending message in beacon (add address to pending address field)
-2. Device sends a Data request command to coordinator
-3. Coordinator sends data to device
-4. opt: Ack
-5. Coordinator removes pending message in beacon
+ 1. Coordinator indicates pending message in beacon (add address to pending address field)
+ 2. Device sends a Data request command to coordinator
+ 3. Coordinator sends data to device
+ 4. opt: Ack
+ 5. Coordinator removes pending message in beacon
 Implementation of mac commands to tell other devices timing parameters (superframe duration)
 
 ### Different frame types (Assigned based on Frame Control Field)
@@ -31,7 +31,7 @@ As upper layer are not interested in MAC commands, these received packets should
 
 ### Optional implementation
 - Peer-to-peer data transfers
-- contention access period (CAP) (opt)
+- contention access period (CAP)
 - GTS
 
 ## Building the IEEE802.15.4 Header
@@ -50,10 +50,10 @@ Where and how to build the header? In driver or in
 
 ## Open topics
 ### How to handle messages from the driver to the mac-layer
-1. Use other thread blocking mechanism than thread-message, as this mechanism is already used for upper layer
-2. Check the implementation status of the multiple endpoint messaging api
-3. Perform CSMA in driver and make set->option->trigger_tx blocking (Linux kernel)
--> If CSMA fails, MAC layer has to be informed about that to skip ack.
--> IF CSMA fails, packet is silently dropped
+ 1. Use other thread blocking mechanism than thread-message, as this mechanism is already used for upper layer
+ 2. Check the implementation status of the multiple endpoint messaging api
+ 3. Perform CSMA in driver and make set->option->trigger_tx blocking (Linux kernel)
+  - If CSMA fails, MAC layer has to be informed about that to skip ack.
+  - IF CSMA fails, packet is silently dropped
 
 ## We have the same problem in wait for ACK
