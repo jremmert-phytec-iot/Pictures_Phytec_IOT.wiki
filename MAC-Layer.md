@@ -45,9 +45,6 @@ As upper layer are not interested in MAC commands, these received packets should
 ## Variables
 Where to store the state
 
-## Header building facility
-Where and how to build the header? In driver or in 
-
 ## Open topics
 ### How to handle messages from the driver to the mac-layer
  1. Use other thread blocking mechanism than thread-message, as this mechanism is already used for upper layer
@@ -56,4 +53,15 @@ Where and how to build the header? In driver or in
   - If CSMA fails, MAC layer has to be informed about that to skip ack.
   - IF CSMA fails, packet is silently dropped
 
+## Header building facility
+Where and how to build the header? In driver or in 
+
 ## We have the same problem in wait for ACK
+
+## Proposal
+Do it like the linux kernel; implement CSMA and Ack in the device driver. There are several reasons for that:
+ 1. Very hardware dependant code.
+  * AT86rfxxx: All necessary components in HW (CSMA_before_tx..., slottet CSMA, maxCSMA_retries, maxFrame_retries, maxBE...)
+  * KW2XRF: Some necessary components in HW (CSMA_before_tx, slottet CSMA)
+  * some other radios: Do everything manually
+ 2. Completely avoid the messaging issue!
