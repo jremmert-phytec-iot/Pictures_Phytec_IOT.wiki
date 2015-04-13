@@ -4,8 +4,10 @@
 ### Needed for minimal configuration:
 Basic implementation of the superframe structure.
 - contention free period (CFP)
-- Timestamping ?: To synchronize to superframe structure (intra frame)
 - Slotted CSMA
+- 32 Khz timer if to wake up for Beacons
+- Timestamping ?: To synchronize to superframe structure (intra frame)
+- Higher resolution for intra frame sync
 
 ### Slotted CSMA:
 [Link1](http://www.prismmodelchecker.org/casestudies/zigbee.php),
