@@ -5,7 +5,16 @@
 Basic implementation of the superframe structure.
 - contention free period (CFP)
 - Timestamping ?: To synchronize to superframe structure (intra frame)
+- Slotted CSMA
 
+### Slotted CSMA:
+[Link1](http://www.prismmodelchecker.org/casestudies/zigbee.php),
+[Link2](http://www.open-zb.net/publications/WFCS2006.pdf); Access channel when :
+ 1. Start af backoff period boundary (Slot length: 160µs?)
+ 2. (two CCAs, frame transmission, and acknowledgement) can be completed at least one interframe space (IFS) period before the end of the CAP.
+ 3. two CCAs, each starting at the beginning of a backoff period
+
+### Directions of Data transfer
 Data transfer to a coordinator
  1. Device waits for beacon
  2. Device synchronizes to superframe structure
